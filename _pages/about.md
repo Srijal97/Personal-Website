@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: <i> Graduate student at the University of Maryland, College Park. </i>
+subtitle: <i> Ph.D. candidate at the University of Maryland, College Park. </i>
 
 profile:
   align: right
@@ -18,7 +18,7 @@ social: true  # includes social icons at the bottom of the page
 
 Hello!  
 
-I'm a Ph.D. student in Electrical and Computer Engineering at the University of Maryland.
+I'm a Ph.D. candidate in Electrical and Computer Engineering at the University of Maryland.
 
 My research interests lie at the intersection of applied control, robotics and embedded systems. As my work is highly applied, I spend the majority of my time (almost all of it if I'm honest) debugging software to ensure that our robots work reliably on the field. I am experienced in developing software and hardware to support not just the central research problem but the entire application ecosystem. I also like working with microcontrollers and embedded computers along with all the high power and low power circuits around them. 
 
