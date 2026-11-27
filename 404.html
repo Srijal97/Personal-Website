@@ -1,9 +1,13 @@
 ---
-layout: page
+layout: default
+title: Page not found
+description: There is no page at this address.
 permalink: /404.html
-title: "Page not found"
-description: "Looks like there has been a mistake. Nothing exists here."
-redirect: true
+sitemap: false
 ---
-
-<p>You will be redirected to the main page within 3 seconds. If not redirected, please click <a href="{{ site.baseurl | prepend: site.url }}/">here</a>.</p>
+<section class="page-head wrap z" aria-labelledby="page-h">
+  <p class="m eyebrow label">404</p>
+  <h1 id="page-h" class="t h-page">Page not found</h1>
+  <p class="t page-note">There is no page at this address.</p>
+  <p class="t page-note"><a href="{{ '/' | relative_url }}">Go to the home page</a></p>
+</section>

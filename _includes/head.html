@@ -1,29 +1,44 @@
-        
-    <!-- Metadata, OpenGraph and Schema.org -->
-    {% include metadata.html %}
-
-    <!-- Bootstrap & MDB -->
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/{{ site.bootstrap.version }}/css/bootstrap.min.css" rel="stylesheet" integrity="{{ site.bootstrap.integrity.css }}" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mdbootstrap/{{ site.mdb.version }}/css/mdb.min.css" integrity="{{ site.mdb.integrity.css }}" crossorigin="anonymous" />
-
-    <!-- Fonts & Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/{{ site.fontawesome.version }}/css/all.min.css"  integrity="{{ site.fontawesome.integrity }}" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/{{ site.academicons.version }}/css/academicons.min.css" integrity="{{ site.academicons.integrity }}" crossorigin="anonymous">
-    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons">
-
-    <!-- Code Syntax Highlighting -->
-    <link rel="stylesheet" href="https://gitcdn.link/repo/jwarby/jekyll-pygments-themes/master/{{ site.highlight_theme }}.css" />
-
-    <!-- Styles -->
-    {% if site.icon != empty -%}
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ site.icon }}</text></svg>">
-    {%- endif %}
-    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-    <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
-
-    {%- if site.enable_darkmode %}
-
-    <!-- Dark Mode -->
-    <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
-    <script src="{{ '/assets/js/dark_mode.js' | relative_url }}"></script>
-    {%- endif -%}
+{%- assign head_home = false -%}{%- if page.url == "/" -%}{%- assign head_home = true -%}{%- endif -%}
+{%- if head_home -%}
+  {%- assign head_title = site.title -%}
+{%- else -%}
+  {%- assign head_title = page.title | append: " · " | append: site.title -%}
+{%- endif -%}
+{%- assign head_desc = page.description | default: site.description | strip_html | normalize_whitespace -%}
+{%- assign head_url = page.url | replace: "index.html", "" | absolute_url -%}
+{%- if page.collection == "projects" and page.img -%}
+  {%- include image-src.html path=page.img -%}
+  {%- assign head_img_alt = page.title -%}
+{%- else -%}
+  {%- include image-src.html path=site.author.portrait -%}
+  {%- assign head_img_alt = site.author.portrait_alt -%}
+{%- endif -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{ head_title | escape }}</title>
+<meta name="description" content="{{ head_desc | escape }}">
+{%- if page.url == "/404.html" %}
+<meta name="robots" content="noindex">
+{%- else %}
+<link rel="canonical" href="{{ head_url }}">
+{%- endif %}
+<meta property="og:type" content="{% if page.collection == 'projects' %}article{% else %}website{% endif %}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:url" content="{{ head_url }}">
+<meta property="og:title" content="{% if head_home %}{{ site.title }}{% else %}{{ page.title | escape }}{% endif %}">
+<meta property="og:description" content="{{ head_desc | escape }}">
+<meta property="og:image" content="{{ img_src | absolute_url }}">
+{%- if img_w %}
+<meta property="og:image:width" content="{{ img_w }}">
+<meta property="og:image:height" content="{{ img_h }}">
+{%- endif %}
+<meta property="og:image:alt" content="{{ head_img_alt | escape }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231E406E'/%3E%3Cpath d='M7 25.5h18' stroke='%23F6F2EA' stroke-width='1.5'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23F6F2EA'%3ES%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('fn-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

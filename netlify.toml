@@ -1,0 +1,39 @@
+# Netlify builds the site from the master branch. Settings here override the Netlify dashboard.
+
+[build]
+  command = "bundle exec jekyll build"
+  publish = "_site"
+
+[build.environment]
+  JEKYLL_ENV = "production"
+
+# Old al-folio URLs that no longer have a page. Netlify serves 404.html for anything else that is missing.
+[[redirects]]
+  from = "/cv"
+  to = "/assets/pdf/Srijal_CV_2026_redesign.pdf"
+  status = 302
+
+[[redirects]]
+  from = "/cv/"
+  to = "/assets/pdf/Srijal_CV_2026_redesign.pdf"
+  status = 302
+
+[[redirects]]
+  from = "/blog"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/news"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/news/*"
+  to = "/"
+  status = 301

@@ -1,0 +1,8 @@
+{%- comment -%}
+  Prints include.text (plain text) with each hyphenated word kept on one line, so lists never break "DC-DC".
+{%- endcomment -%}
+{%- assign nh_words = include.text | split: " " -%}
+{%- for nh_w in nh_words -%}
+  {%- if nh_w contains "-" or nh_w contains "‐" -%}<span class="nb">{{ nh_w }}</span>{%- else -%}{{ nh_w }}{%- endif -%}
+  {%- unless forloop.last -%}{{ " " }}{%- endunless -%}
+{%- endfor -%}

@@ -1,16 +1,62 @@
 ---
 layout: default
 ---
-<!-- page.html -->
-        <div class="post">
-
-          <header class="post-header">
-            <h1 class="post-title">{{ page.title }}</h1>
-            <p class="post-description">{{ page.description }}</p>
-          </header>
-
-          <article>
-            {{ content }}
-          </article>
-
-        </div>
+{%- comment -%}
+  A project write-up (every file in _projects/ says `layout: page`). The Markdown is shown as written;
+  the dates in the margin are the ones the project lists show (`years` in _data/projects.yml, or else the
+  first four characters of the file name). YouTube embeds load lazily,
+  from youtube-nocookie.com, and the styles in assets/css/site.css (Project pages) give the al-folio
+  markup the pages use (.row, .col-sm, .caption, figure.html) the notebook look.
+{%- endcomment -%}
+{%- assign art_project = false -%}{%- if page.collection == "projects" -%}{%- assign art_project = true -%}{%- endif -%}
+{%- assign art_years = site.data.projects[page.slug].years | append: "" -%}
+{%- if art_years == "" -%}{%- assign art_years = page.slug | slice: 0, 4 -%}{%- endif -%}
+<article class="art wrap z" aria-labelledby="art-h">
+  {%- if art_project %}
+  <p class="m eyebrow label">{{ art_years }}</p>
+  {%- endif %}
+  <header class="t art-head">
+    <h1 id="art-h" class="h-page">{{ page.title }}</h1>
+    {%- if page.description %}
+    <p class="dek">{{ page.description }}</p>
+    {%- endif %}
+  </header>
+  <div class="prose">
+{{ content | replace: '<iframe ', '<iframe loading="lazy" ' | replace: 'src="https://www.youtube.com/embed/', 'src="https://www.youtube-nocookie.com/embed/' }}
+  </div>
+{%- if art_project %}
+  {%- include project-order.html -%}
+  {%- assign art_newer = nil -%}{%- assign art_older = nil -%}
+  {%- for art_slug in project_order -%}
+    {%- if art_slug == page.slug -%}
+      {%- unless forloop.first -%}
+        {%- assign art_i = forloop.index0 | minus: 1 -%}
+        {%- assign art_newer = site.projects | where: "slug", project_order[art_i] | first -%}
+      {%- endunless -%}
+      {%- unless forloop.last -%}
+        {%- assign art_i = forloop.index0 | plus: 1 -%}
+        {%- assign art_older = site.projects | where: "slug", project_order[art_i] | first -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endfor %}
+  <nav class="t pn" aria-label="More projects">
+    {%- if art_older -%}
+      {%- assign art_older_years = site.data.projects[art_older.slug].years | append: "" -%}
+      {%- if art_older_years == "" -%}{%- assign art_older_years = art_older.slug | slice: 0, 4 -%}{%- endif -%}
+    {%- endif -%}
+    {%- if art_newer -%}
+      {%- assign art_newer_years = site.data.projects[art_newer.slug].years | append: "" -%}
+      {%- if art_newer_years == "" -%}{%- assign art_newer_years = art_newer.slug | slice: 0, 4 -%}{%- endif -%}
+    {%- endif %}
+    <ul>
+      {%- if art_older %}
+      <li class="prev"><a href="{{ art_older.url | relative_url }}" rel="prev"><span class="label"><span aria-hidden="true">← </span>Previous · {{ art_older_years }}</span> <span class="pn-t">{{ art_older.title }}</span></a></li>
+      {%- endif %}
+      {%- if art_newer %}
+      <li class="next"><a href="{{ art_newer.url | relative_url }}" rel="next"><span class="label">Next · {{ art_newer_years }}<span aria-hidden="true"> →</span></span> <span class="pn-t">{{ art_newer.title }}</span></a></li>
+      {%- endif %}
+    </ul>
+    <p class="all"><a href="{{ '/projects/' | relative_url }}">All projects</a></p>
+  </nav>
+{%- endif %}
+</article>

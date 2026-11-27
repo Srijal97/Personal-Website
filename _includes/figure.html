@@ -1,16 +1,18 @@
-{%- assign path = include.path | remove: ".jpg" | remove: ".jpeg" | remove: ".png" | remove: ".tiff" -%}
-
-<figure>
-
-  <picture>
-    {% for i in site.imagemagick.widths -%}
-      <source media="(max-width: {{ i }}px)" srcset="{{ path | relative_url }}-{{ i }}.webp" />
-    {% endfor -%}
-
-    <!-- Fallback to the original file -->
-    <img {% if include.class %}class="{{ include.class }}"{% endif %} src="{{ include.path | relative_url }}" {% if include.alt %}alt="{{ alt }}"{% endif %} {% if include.title %}title="{{ title }}"{% endif %} {% if include.zoomable %}data-zoomable{% endif %} />
-  </picture>
-
-  {%- if include.caption -%}<figcaption class="caption">{{ include.caption }}</figcaption>{%- endif %}
-
-</figure>
+{%- comment -%}
+  A photo in a project page:
+    {% include figure.html path="assets/img/…" title="…" class="img-fluid rounded z-depth-1" %}
+  Optional: alt="..." (otherwise the title is the alt text), caption="..." and zoomable=true.
+  Serves the web-sized copy from assets/img/web/ when tools/make_images.py has made one.
+{%- endcomment -%}
+{%- include image-src.html path=include.path -%}
+{%- assign fig_alt = include.alt | default: include.title | default: "" -%}
+{%- assign fig_style = nil -%}
+{%- if img_w and img_h -%}
+  {%- assign fig_tall = img_h | times: 5 -%}{%- assign fig_wide = img_w | times: 4 -%}
+  {%- if fig_tall > fig_wide -%}
+    {%- comment -%} photos taller than 5:4 stay within 80% of the screen height {%- endcomment -%}
+    {%- assign fig_cap = img_w | times: 80.0 | divided_by: img_h | round: 1 -%}
+    {%- capture fig_style -%}max-width:min(100%,{{ fig_cap }}vh){%- endcapture -%}
+  {%- endif -%}
+{%- endif -%}
+<figure><img{% if include.class %} class="{{ include.class }}"{% endif %} src="{{ img_src }}"{% if img_w %} width="{{ img_w }}" height="{{ img_h }}"{% endif %} alt="{{ fig_alt | escape }}"{% if include.title %} title="{{ include.title | escape }}"{% endif %}{% if fig_style %} style="{{ fig_style }}"{% endif %} loading="lazy" decoding="async"{% if include.zoomable %} data-zoomable{% endif %}>{% if include.caption %}<figcaption class="caption">{{ include.caption }}</figcaption>{% endif %}</figure>

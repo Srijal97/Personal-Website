@@ -1,0 +1,47 @@
+{%- comment -%}
+  Finds the copy of an image to serve, using _data/images.yml (written by tools/make_images.py).
+    include.path  "assets/img/<name>" (a leading slash is fine)
+    include.size  "web" (default; longest side at most 1600 px) or "thumb" (small)
+  A large opaque PNG has a JPEG web copy; its file name is web_file in _data/images.yml.
+  Sets img_src (the URL to use), img_w and img_h (its pixel size, blank if unknown) and
+  img_orig (the URL of the original). Without a copy it falls back to the original file.
+  If name.jpg is asked for and only name.jpeg exists (or the other way round), that file is used.
+{%- endcomment -%}
+{%- assign img_src = nil -%}{%- assign img_w = nil -%}{%- assign img_h = nil -%}{%- assign img_orig = nil -%}
+{%- assign img_info = nil -%}{%- assign img_other = nil -%}
+{%- assign img_path = include.path | strip -%}
+{%- if img_path contains "://" -%}
+  {%- assign img_src = img_path -%}{%- assign img_orig = img_path -%}
+{%- else -%}
+  {%- assign img_first = img_path | slice: 0 -%}
+  {%- if img_first == "/" -%}{%- assign img_path = img_path | slice: 1, 1000 -%}{%- endif -%}
+  {%- assign img_name = img_path | replace_first: "assets/img/", "" -%}
+  {%- assign img_info = site.data.images[img_name] -%}
+  {%- unless img_info -%}
+    {%- assign img_cut = img_name | size | minus: 4 -%}
+    {%- assign img_ext = img_name | slice: img_cut, 4 | downcase -%}
+    {%- if img_ext == ".jpg" -%}
+      {%- assign img_other = img_name | slice: 0, img_cut | append: ".jpeg" -%}
+    {%- elsif img_ext == "jpeg" -%}
+      {%- assign img_cut = img_cut | minus: 1 -%}
+      {%- assign img_other = img_name | slice: 0, img_cut | append: ".jpg" -%}
+    {%- endif -%}
+    {%- if img_other and site.data.images[img_other] -%}
+      {%- assign img_name = img_other -%}
+      {%- assign img_info = site.data.images[img_name] -%}
+    {%- endif -%}
+  {%- endunless -%}
+  {%- if img_info -%}
+    {%- assign img_orig = "/assets/img/" | append: img_name -%}
+    {%- if include.size == "thumb" -%}
+      {%- assign img_src = "/assets/img/thumb/" | append: img_name -%}
+      {%- assign img_w = img_info.thumb[0] -%}{%- assign img_h = img_info.thumb[1] -%}
+    {%- else -%}
+      {%- assign img_web = img_info.web_file | default: img_name -%}
+      {%- assign img_src = "/assets/img/web/" | append: img_web -%}
+      {%- assign img_w = img_info.web[0] -%}{%- assign img_h = img_info.web[1] -%}
+    {%- endif -%}
+  {%- else -%}
+    {%- assign img_src = "/" | append: img_path -%}{%- assign img_orig = img_src -%}
+  {%- endif -%}
+{%- endif -%}

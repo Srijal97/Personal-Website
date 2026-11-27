@@ -1,0 +1,15 @@
+{%- assign mh_home = false -%}{%- if page.url == "/" -%}{%- assign mh_home = true -%}{%- endif -%}
+<header class="mast wrap">
+  <div>
+    {% if mh_home %}<h1>{% else %}<p class="site">{% endif %}<a class="name" href="{{ '/' | relative_url }}"{% if mh_home %} aria-current="page"{% endif %}>{{ site.title }}</a>{% if mh_home %}</h1>{% else %}</p>{% endif %}
+    <p class="label">{{ site.tagline }}</p>
+  </div>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="{% if mh_home %}#projects{% else %}{{ '/#projects' | relative_url }}{% endif %}">Projects</a></li>
+      <li><a href="{% if mh_home %}#publications{% else %}{{ '/publications/' | relative_url }}{% endif %}"{% if page.url == "/publications/" %} aria-current="page"{% endif %}>Publications</a></li>
+      <li><a href="{{ site.author.cv | relative_url }}">CV</a></li>
+      <li><a href="mailto:{{ site.author.email }}">Email</a></li>
+    </ul>
+  </nav>
+</header>

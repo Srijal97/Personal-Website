@@ -1,0 +1,20 @@
+{%- comment -%}
+  Sets project_order: the file names (slugs) of all pages in _projects/, newest first.
+  A project's date label is its `years` in _data/projects.yml (e.g. "2018–2019"), or else the
+  first four characters of its file name. Projects sort by the last year of that label, then by
+  file name. Entry numbers count up in the same order, so the oldest project is No. 01.
+{%- endcomment -%}
+{%- assign po_keys = "" | split: "" -%}
+{%- for po_p in site.projects -%}
+  {%- assign po_years = site.data.projects[po_p.slug].years | append: "" -%}
+  {%- if po_years == "" -%}{%- assign po_years = po_p.slug | slice: 0, 4 -%}{%- endif -%}
+  {%- assign po_end = po_years | split: "–" | last | strip -%}
+  {%- assign po_key = po_end | append: "|" | append: po_p.slug -%}
+  {%- assign po_keys = po_keys | push: po_key -%}
+{%- endfor -%}
+{%- assign po_keys = po_keys | sort | reverse -%}
+{%- assign project_order = "" | split: "" -%}
+{%- for po_key in po_keys -%}
+  {%- assign po_slug = po_key | split: "|" | last -%}
+  {%- assign project_order = project_order | push: po_slug -%}
+{%- endfor -%}

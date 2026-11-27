@@ -1,0 +1,30 @@
+{%- comment -%}
+  A list of projects, newest first, with a thumbnail, the entry number and dates, the title and a line.
+    {% include project-list.html %}                    every project, with page titles and descriptions
+    {% include project-list.html skip=page.featured short=true %}
+                                                        leaves out the featured ones and uses the shorter
+                                                        title and line from _data/projects.yml when given
+  Needs project_order (include project-order.html first).
+{%- endcomment -%}
+{%- assign pl_total = project_order | size -%}
+<ol class="index">
+{%- for pl_slug in project_order -%}
+  {%- if include.skip contains pl_slug -%}{%- continue -%}{%- endif -%}
+  {%- assign pl_p = site.projects | where: "slug", pl_slug | first -%}
+  {%- assign pl_d = site.data.projects[pl_slug] -%}
+  {%- assign pl_n = pl_total | minus: forloop.index0 -%}
+  {%- capture pl_no -%}{% if pl_n < 10 %}0{% endif %}{{ pl_n }}{%- endcapture -%}
+  {%- assign pl_years = pl_d.years | append: "" -%}
+  {%- if pl_years == "" -%}{%- assign pl_years = pl_slug | slice: 0, 4 -%}{%- endif -%}
+  {%- assign pl_title = pl_p.title -%}{%- assign pl_line = pl_p.description -%}
+  {%- if include.short -%}
+    {%- if pl_d.title -%}{%- assign pl_title = pl_d.title -%}{%- endif -%}
+    {%- if pl_d.line -%}{%- assign pl_line = pl_d.line -%}{%- endif -%}
+  {%- endif -%}
+  {%- include image-src.html path=pl_p.img size="thumb" %}
+  <li id="no-{{ pl_no }}"><a href="{{ pl_p.url | relative_url }}">
+    {%- if pl_p.img %}<span class="th"><img class="thumb" src="{{ img_src }}"{% if img_w %} width="{{ img_w }}" height="{{ img_h }}"{% endif %}{% if pl_d.thumb_pos %} style="object-position:{{ pl_d.thumb_pos }}"{% endif %} alt="" loading="lazy" decoding="async"></span>{% endif %}
+    <span class="label">No.&nbsp;{{ pl_no }} · {{ pl_years }}</span>
+    <span class="w"><span class="tt">{% include nobreak-hyphens.html text=pl_title %}</span> <span class="ln">{% include nobreak-hyphens.html text=pl_line %}</span></span></a></li>
+{%- endfor %}
+</ol>

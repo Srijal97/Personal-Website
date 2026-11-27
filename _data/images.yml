@@ -1,0 +1,69 @@
+# Written by tools/make_images.py: the pixel size [width, height] of every image the site
+# uses (orig: assets/img/<name>, web: assets/img/web/<name>, thumb: assets/img/thumb/<name>).
+# web_file: the web copy's file name when it differs (a JPEG copy of a large opaque PNG).
+# Do not edit by hand; run the script again after adding or changing an image.
+"2015_companion_ic.jpg": {orig: [4896, 3672], web: [1600, 1200], thumb: [267, 200]}
+"2015_companion_ic_internals.jpg": {orig: [4896, 3672], web: [1600, 1200], thumb: [267, 200]}
+"2015_cyklo_demo.jpg": {orig: [1600, 1066], web: [1600, 1066], thumb: [300, 200]}
+"2015_cyklo_lock.jpg": {orig: [1280, 852], web: [1280, 852], thumb: [300, 200]}
+"2015_cyklo_pcb1.jpg": {orig: [1800, 1000], web: [1600, 889], thumb: [360, 200]}
+"2015_cyklo_pcb2.jpg": {orig: [1800, 1000], web: [1600, 889], thumb: [360, 200]}
+"2016_eyrc_finals1.jpg": {orig: [5472, 3072], web: [1600, 898], thumb: [356, 200]}
+"2016_eyrc_finals2.jpg": {orig: [5472, 3072], web: [1600, 898], thumb: [356, 200]}
+"2016_eyrc_finals3.jpg": {orig: [3648, 2048], web: [1600, 898], thumb: [356, 200]}
+"2016_eyrc_thumb.jpg": {orig: [4928, 2772], web: [1600, 900], thumb: [356, 200]}
+"2017_dtto_face.jpg": {orig: [746, 679], web: [746, 679], thumb: [220, 200]}
+"2017_dtto_inner.jpg": {orig: [1333, 1000], web: [1333, 1000], thumb: [267, 200]}
+"2017_dtto_main.jpg": {orig: [1800, 1000], web: [1600, 889], thumb: [360, 200]}
+"2017_dtto_me.jpg": {orig: [561, 791], web: [561, 791], thumb: [200, 282]}
+"2017_dtto_present.jpg": {orig: [1800, 1000], web: [1600, 889], thumb: [360, 200]}
+"2017_hololens_graph.png": {orig: [1729, 960], web: [1600, 888], thumb: [360, 200], web_file: "2017_hololens_graph.png.jpg"}
+"2017_hololens_me.jpg": {orig: [1280, 710], web: [1280, 710], thumb: [361, 200]}
+"2017_hololens_shelf.png": {orig: [1735, 964], web: [1600, 889], thumb: [360, 200], web_file: "2017_hololens_shelf.png.jpg"}
+"2018_atlas_adapter_mounting.jpg": {orig: [1800, 1013], web: [1600, 900], thumb: [355, 200]}
+"2018_atlas_drone_tether.jpg": {orig: [1800, 1000], web: [1600, 889], thumb: [360, 200]}
+"2018_atlas_module_testing_1_2.jpg": {orig: [1800, 1013], web: [1600, 900], thumb: [355, 200]}
+"2018_atlas_pcb1.jpg": {orig: [4160, 3120], web: [1600, 1200], thumb: [267, 200]}
+"2018_atlas_pcb_setup.jpeg": {orig: [1280, 960], web: [1280, 960], thumb: [267, 200]}
+"2018_atlas_thumb.jpg": {orig: [1000, 979], web: [1000, 979], thumb: [204, 200]}
+"2018_atlas_tying_down.jpg": {orig: [1800, 985], web: [1600, 876], thumb: [365, 200]}
+"2018_aurus_1.jpg": {orig: [1200, 900], web: [1200, 900], thumb: [267, 200]}
+"2018_aurus_2.jpg": {orig: [1200, 900], web: [1200, 900], thumb: [267, 200]}
+"2018_aurus_conveyor.jpg": {orig: [794, 837], web: [794, 837], thumb: [200, 211]}
+"2018_indus.jpg": {orig: [858, 900], web: [858, 900], thumb: [200, 210]}
+"2018_rois_assembly.jpg": {orig: [1800, 1000], web: [1600, 889], thumb: [360, 200]}
+"2018_rois_breadboard.jpg": {orig: [4160, 2340], web: [1600, 900], thumb: [356, 200]}
+"2018_rois_inside.jpg": {orig: [1800, 1000], web: [1600, 889], thumb: [360, 200]}
+"2018_rois_pcb.jpg": {orig: [1800, 1000], web: [1600, 889], thumb: [360, 200]}
+"2018_rois_webgui.png": {orig: [1920, 779], web: [1600, 649], thumb: [493, 200]}
+"2019_PDC_batt_charger.jpg": {orig: [4000, 3000], web: [1600, 1200], thumb: [267, 200]}
+"2019_PDC_batt_charger_960.jpg": {orig: [960, 720], web: [960, 720], thumb: [267, 200]}
+"2019_PDC_batt_charger_block.png": {orig: [1575, 770], web: [1575, 770], thumb: [409, 200]}
+"2019_PDC_bldc_setup.jpg": {orig: [4000, 2250], web: [1600, 900], thumb: [356, 200]}
+"2019_PDC_dc_drive.jpg": {orig: [3000, 4000], web: [1200, 1600], thumb: [200, 267]}
+"2019_PDC_desk.jpg": {orig: [4000, 3000], web: [1600, 1200], thumb: [267, 200]}
+"2019_PDC_fet_blown.jpg": {orig: [3000, 4000], web: [1200, 1600], thumb: [200, 267]}
+"2019_PDC_fet_blown2.jpg": {orig: [4000, 3000], web: [1600, 1200], thumb: [267, 200]}
+"2019_PDC_heater_machine.jpg": {orig: [3000, 4000], web: [1200, 1600], thumb: [200, 267]}
+"2019_PDC_kolhapur.jpg": {orig: [4000, 3000], web: [1600, 1200], thumb: [267, 200]}
+"2019_PDC_magic_smoke.jpg": {orig: [4000, 3000], web: [1600, 1200], thumb: [267, 200]}
+"2019_PDC_motor_phases.jpg": {orig: [4000, 3000], web: [1600, 1200], thumb: [267, 200]}
+"2019_PDC_quasi_square.jpg": {orig: [4000, 3000], web: [1600, 1200], thumb: [267, 200]}
+"2019_tinybot_assembly.jpeg": {orig: [652, 355], web: [652, 355], thumb: [367, 200]}
+"2019_tinybot_components.jpeg": {orig: [1800, 1000], web: [1600, 889], thumb: [360, 200]}
+"2019_tinybot_esp_comparison.jpeg": {orig: [582, 695], web: [582, 695], thumb: [200, 239]}
+"2019_tinybot_programmer.jpeg": {orig: [1040, 585], web: [1040, 585], thumb: [356, 200]}
+"2019_tinybot_smallest_bot_old.jpg": {orig: [194, 259], web: [194, 259], thumb: [194, 259]}
+"2019_tinybot_soldering.jpeg": {orig: [1800, 1000], web: [1600, 889], thumb: [360, 200]}
+"2019_tinybot_thumb.jpeg": {orig: [352, 345], web: [352, 345], thumb: [204, 200]}
+"2019_tinybot_wired_testing.jpeg": {orig: [866, 450], web: [866, 450], thumb: [385, 200]}
+"2020_rezoom_clutter1.png": {orig: [750, 560], web: [750, 560], thumb: [268, 200], web_file: "2020_rezoom_clutter1.png.jpg"}
+"2020_rezoom_clutter2.png": {orig: [675, 304], web: [675, 304], thumb: [444, 200], web_file: "2020_rezoom_clutter2.png.jpg"}
+"2020_rezoom_hiboy.png": {orig: [954, 568], web: [954, 568], thumb: [336, 200], web_file: "2020_rezoom_hiboy.png.jpg"}
+"2020_rezoom_mi.jpg": {orig: [2160, 2160], web: [1600, 1600], thumb: [200, 200]}
+"2020_rezoom_mi_960.jpg": {orig: [960, 960], web: [960, 960], thumb: [200, 200]}
+"2020_rezoom_mi_hover.jpg": {orig: [1536, 2048], web: [1200, 1600], thumb: [200, 267]}
+"2024_dtc.jpg": {orig: [1920, 1330], web: [1600, 1108], thumb: [289, 200]}
+"2026_dtc_finals_apollo.jpg": {orig: [1600, 1067], web: [1600, 1067], thumb: [300, 200]}
+"2026_dtc_finals_apollo_960.jpg": {orig: [960, 640], web: [960, 640], thumb: [300, 200]}
+"prof_pic_2024.jpg": {orig: [1042, 1303], web: [1042, 1303], thumb: [200, 250]}

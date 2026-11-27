@@ -1,20 +1,10 @@
-source 'https://rubygems.org'
+source "https://rubygems.org"
+
+# Netlify runs `bundle install` and then `bundle exec jekyll build` (see netlify.toml).
+gem "jekyll", "~> 4.3"
+gem "webrick" # for `jekyll serve` on Ruby 3
+
 group :jekyll_plugins do
-    gem 'jekyll'
-    gem 'jekyll-archives'
-    gem 'jekyll-diagrams'
-    gem 'jekyll-email-protect'
-    gem 'jekyll-feed'
-    gem 'jekyll-github-metadata'
-    gem 'jekyll-imagemagick'
-    gem 'jekyll-paginate-v2'
-    gem 'jekyll-scholar'
-    gem 'jekyll-sitemap'
-    gem 'jekyll-target-blank'
-    gem 'jekyll-twitter-plugin'
-    gem 'jemoji'
-    gem 'unicode_utils'
-    gem 'webrick'
-    gem 'htmlcompressor'
-    gem 'htmlbeautifier'
+  gem "jekyll-scholar" # publications from _bibliography/papers.bib
+  gem "jekyll-sitemap" # sitemap.xml
 end

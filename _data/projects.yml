@@ -1,0 +1,64 @@
+# Extra details for the project pages in _projects/, keyed by file name (without .md).
+# Every field is optional.
+#
+#   years  The dates shown on the project's page and in project lists, e.g. "2018–2019" (an en dash
+#          between full years). Without it, they show the first four characters of the file name.
+#          Lists are ordered newest first by the last year here, then by file name,
+#          and entry numbers (No. 01, No. 02, ...) follow the same order, oldest first.
+#   title  A shorter title for the home page's Earlier entries (default: the page's title).
+#   line   The one-line summary in the home page's Earlier entries (default: the page's description).
+#   thumb_pos  Which part of the photo the square list thumbnail keeps, as a CSS object-position
+#          (default: the centre, "50% 50%"; "90% 50%" keeps the right-hand side).
+#
+# The project page and its previous / next links show the same dates as the lists.
+# Which projects get a full entry on the home page is set in index.html (featured:).
+
+2024_dtc:
+  years: "2023–2026"
+  thumb_pos: "88% 50%"
+
+2020_rezoom:
+  years: "2021–2023"
+
+2019_PDC:
+  years: "2019–2020"
+
+2018_atlas:
+  years: "2018–2019"
+  line: "A 10&nbsp;kg tethered multirotor, my B.E. capstone; I designed a 140&nbsp;V to 32&nbsp;V DC-DC converter targeting 20&nbsp;A."
+
+2018_tinybot:
+  years: "2018"
+  line: "A wireless robot about 10&nbsp;mm on a side, with 0201 parts and an MQTT link."
+
+2018_rois:
+  years: "2018"
+  title: "Room occupancy sensors"
+  line: "Battery-powered wireless sensors that show which meeting rooms are free; quiescent current cut to 20&nbsp;µA."
+
+2018_aurus:
+  years: "2018"
+  line: "An autonomous beach-cleaning robot."
+
+2017_modular_robots:
+  years: "2017"
+  title: "Modular robots"
+  line: "Four self-reconfigurable Dtto-style modules and a V-REP simulation, at the e-Yantra internship, IIT&nbsp;Bombay."
+
+2017_hololens:
+  years: "2017"
+  title: "HoloLens Experience Center"
+  line: "Interactive holograms of shelf analytics for Fractal Analytics, built in C#."
+
+2016_eyrc:
+  years: "2016–2017"
+  title: "e-Yantra Robotics Competition"
+  line: "1st of 162 teams across India: overhead-camera perception and an A* planner for a Firebird&nbsp;V robot."
+
+2015_cyklo:
+  years: "2015–2017"
+  line: "Hardware for automated rental-bike locks at a startup; 1st place and INR&nbsp;300,000 at InterThrone 2017."
+
+2015_companion_ic:
+  years: "2015"
+  line: "A multi-component tester; my first “complete” microcontroller project."

@@ -1,0 +1,125 @@
+---
+layout: default
+description: Robotics Ph.D. candidate. Led UGV autonomy and hardware for Team RoboScout, winner of the $1.5M grand prize at the 2026 DARPA Triage Challenge Finals.
+# Projects with a full entry below, newest first. Every other project is listed under Earlier entries.
+featured: [2024_dtc, 2020_rezoom, 2019_PDC]
+---
+{%- include project-order.html -%}
+<section class="hero wrap z" aria-labelledby="hello">
+  <p class="m eyebrow label">{{ site.author.location }}</p>
+  <h2 id="hello" class="t hello">Hello!</h2>
+  {%- include image-src.html path=site.author.portrait %}
+  <figure class="r portrait">
+    <div class="print"><img src="{{ img_src }}" width="{{ img_w }}" height="{{ img_h }}" fetchpriority="high" decoding="async" alt="{{ site.author.portrait_alt }}"></div>
+    <figcaption><span class="fig">Fig.&nbsp;1</span> Two Spot robots, one heart.</figcaption>
+  </figure>
+  <div class="t intro">
+    <p class="lede">I’m a Ph.D. candidate in Electrical and Computer Engineering at the University&nbsp;of&nbsp;Maryland, working with Dr.&nbsp;Derek&nbsp;Paley. My research interests lie at the intersection of applied control, robotics and embedded&nbsp;systems.</p>
+    <p>As my work is highly applied, I spend the majority of my time (almost all of it if I’m honest) debugging software to ensure that our robots work reliably on the field. I am experienced in developing software and hardware to support not just the central research problem but the entire application ecosystem. I also like working with microcontrollers and embedded computers along with all the high power and low power circuits around&nbsp;them.</p>
+    <p class="bal">Most recently, I led UGV autonomy and hardware for Team&nbsp;RoboScout, winner of the <span class="nb">$1.5M grand prize</span> at the 2026 DARPA&nbsp;Triage&nbsp;Challenge&nbsp;Finals.</p>
+    <p>I’m actively looking for robotics roles in autonomy, perception and field systems for Summer/Fall&nbsp;2027. <a href="mailto:{{ site.author.email }}">Email&nbsp;me!</a></p>
+    <p class="cta"><a href="{{ site.author.cv | relative_url }}">Read my CV (PDF)</a> <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>
+    <ul class="links" aria-label="Elsewhere">
+      {%- for s in site.social %}
+      <li><a href="{{ s.url }}">{{ s.name }}</a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<div id="projects">
+{%- include project-meta.html slug="2024_dtc" %}
+<article id="no-{{ pm_no }}" class="entry sec wrap z" aria-labelledby="no-{{ pm_no }}-h">
+  <p class="m meta label"><span class="no">No.&nbsp;{{ pm_no }}</span> <span>{{ pm_years }}</span> <span>College Park, MD</span></p>
+  <div class="t">
+    <h2 id="no-{{ pm_no }}-h" class="h-ent">DARPA Triage Challenge</h2>
+    <p>Autonomously performing triage assessment in a mass casualty event. For Team&nbsp;RoboScout’s three Boston&nbsp;Dynamics Spot robots, I led autonomy and payload hardware development, including a ROS&nbsp;2/Nav2 navigation stack for day and night operations. I also developed casualty perception, <span class="nb">posture-aware</span> approach and sensor framing, and <span class="nb">camera-based</span> <span class="nb">heart-rate&nbsp;estimation</span>.</p>
+    <p class="more"><a href="{{ pm_p.url | relative_url }}">Read the full entry<span class="ext" aria-hidden="true">→</span></a></p>
+  </div>
+  {%- include image-src.html path="assets/img/2026_dtc_finals_apollo_960.jpg" %}
+  <figure class="r e-print">
+    <div class="print"><img src="{{ img_src }}" width="{{ img_w }}" height="{{ img_h }}" loading="lazy" decoding="async" style="object-position:84% 50%" alt="A yellow Spot robot with its arm camera raised walks toward a casualty lying on a mat in the grass, with an overturned boat behind."></div>
+    <figcaption><span class="fig">Fig.&nbsp;2</span> A RoboScout Spot robot approaching a casualty at the 2026 Finals.</figcaption>
+  </figure>
+</article>
+
+{%- include project-meta.html slug="2020_rezoom" %}
+<article id="no-{{ pm_no }}" class="entry sec wrap z" aria-labelledby="no-{{ pm_no }}-h">
+  <p class="m meta label"><span class="no">No.&nbsp;{{ pm_no }}</span> <span>{{ pm_years }}</span> <span>College Park, MD</span></p>
+  <div class="t">
+    <h2 id="no-{{ pm_no }}-h" class="h-ent">Project ReZoom</h2>
+    <p>I led hardware and software development of an autonomous electric scooter, implementing ROS-based GPS, IMU and wheel odometry fusion, <span class="nb">GPS-waypoint</span> navigation and <span class="nb">stereo-depth</span> obstacle avoidance. I demonstrated over 400&nbsp;m of autonomous navigation on campus roads and published the work as first author in IEEE Transactions on Intelligent Vehicles&nbsp;(2024).</p>
+    <p class="more"><a href="{{ pm_p.url | relative_url }}">Read the full entry<span class="ext" aria-hidden="true">→</span></a></p>
+  </div>
+  {%- include image-src.html path="assets/img/2020_rezoom_mi_960.jpg" %}
+  <figure class="r e-print sq">
+    <div class="print"><img src="{{ img_src }}" width="{{ img_w }}" height="{{ img_h }}" loading="lazy" decoding="async" alt="The ReZoom autonomous scooter with its stereo camera, battery pack and caster wheel, parked at a curb."></div>
+    <figcaption><span class="fig">Fig.&nbsp;3</span> The version 2 scooter operated outdoors.</figcaption>
+  </figure>
+</article>
+
+{%- include project-meta.html slug="2019_PDC" %}
+<article id="no-{{ pm_no }}" class="entry sec wrap z" aria-labelledby="no-{{ pm_no }}-h">
+  <p class="m meta label"><span class="no">No.&nbsp;{{ pm_no }}</span> <span>{{ pm_years }}</span> <span>Mumbai, India</span></p>
+  <div class="t">
+    <h2 id="no-{{ pm_no }}-h" class="h-ent">Power electronics at SPIT’s Product Development&nbsp;Cell</h2>
+    <p>Four industry consulting projects. I developed a 4.5&nbsp;kW (135&nbsp;V, 35&nbsp;A) battery charger for Indian&nbsp;Railways using a TI&nbsp;C2000 DSP, redesigned the embedded firmware of a 12&nbsp;kW induction casting machine, enabling production use in <span class="nb">precious-metal</span> recycling, and implemented sensorless speed and torque control for a brushed DC motor&nbsp;drive.</p>
+    <p>The charger’s <span class="nb">short-circuit</span> protection is one of the few things I have implemented that have never failed to work! :D <a href="https://www.youtube.com/watch?v=RhoFwMCN0zA">Watch the <span class="nb">short-circuit</span> test (YouTube)</a></p>
+    <p class="more"><a href="{{ pm_p.url | relative_url }}">Read the full entry<span class="ext" aria-hidden="true">→</span></a></p>
+  </div>
+  {%- include image-src.html path="assets/img/2019_PDC_batt_charger_960.jpg" %}
+  <figure class="r e-print">
+    <div class="print"><img src="{{ img_src }}" width="{{ img_w }}" height="{{ img_h }}" loading="lazy" decoding="async" alt="The 4.5 kW battery charger test setup at full load, beside a wall of glowing lamp loads."></div>
+    <figcaption><span class="fig">Fig.&nbsp;4</span> The battery charger test setup running at full load.</figcaption>
+  </figure>
+</article>
+</div>
+
+{%- comment -%} The summary line for the phone fold: how many earlier entries, and the years they span. {%- endcomment -%}
+{%- assign ee_count = 0 -%}{%- assign ee_from = "9999" -%}{%- assign ee_to = "0000" -%}
+{%- for ee_slug in project_order -%}
+  {%- if page.featured contains ee_slug -%}{%- continue -%}{%- endif -%}
+  {%- assign ee_count = ee_count | plus: 1 -%}
+  {%- assign ee_years = site.data.projects[ee_slug].years | append: "" -%}
+  {%- if ee_years == "" -%}{%- assign ee_years = ee_slug | slice: 0, 4 -%}{%- endif -%}
+  {%- assign ee_a = ee_years | split: "–" | first | strip -%}{%- assign ee_b = ee_years | split: "–" | last | strip -%}
+  {%- if ee_a < ee_from -%}{%- assign ee_from = ee_a -%}{%- endif -%}
+  {%- if ee_b > ee_to -%}{%- assign ee_to = ee_b -%}{%- endif -%}
+{%- endfor -%}
+{%- assign ee_words = "No,One,Two,Three,Four,Five,Six,Seven,Eight,Nine,Ten,Eleven,Twelve,Thirteen,Fourteen,Fifteen,Sixteen,Seventeen,Eighteen,Nineteen,Twenty" | split: "," -%}
+{%- assign ee_word = ee_words[ee_count] | default: ee_count %}
+
+<section id="earlier" class="sec wrap z" aria-labelledby="earlier-h">
+  <h2 id="earlier-h" class="t h-ent">Earlier entries</h2>
+  <details class="idx" open>
+    <summary>{{ ee_word }} {% if ee_count == 1 %}entry{% else %}entries{% endif %}, {{ ee_from }}{% if ee_to != ee_from %}–{{ ee_to }}{% endif %}</summary>
+    {% include project-list.html skip=page.featured short=true %}
+  </details>
+  <script>
+  (function(){var d=document.querySelector('.idx');if(!d||!window.matchMedia)return;
+    var mq=matchMedia('(max-width:719px)'),fit=function(){d.open=!mq.matches},
+        inside=function(h){var t=h&&h.length>1&&document.getElementById(h.slice(1));return t&&d.contains(t)};
+    fit();if(mq.addEventListener)mq.addEventListener('change',fit);
+    if(inside(location.hash))d.open=true;
+  })();
+  </script>
+</section>
+
+<section id="publications" class="sec wrap z" aria-labelledby="pubs-h">
+  <h2 id="pubs-h" class="t h-sec">Publications</h2>
+  {% include publications.html %}
+</section>
+
+<section id="contact" class="contact sec wrap z" aria-labelledby="contact-h">
+  <p class="m eyebrow label" aria-hidden="true">Contact</p>
+  <div class="t">
+    <h2 id="contact-h" class="h-ent"><span class="vh">Contact: </span>I would love to hear from you — email would be the best way to reach out!</h2>
+    <a class="mailto" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+    <ul class="links" aria-label="Elsewhere">
+      {%- for s in site.social %}
+      <li><a href="{{ s.url }}">{{ s.name }}</a></li>
+      {%- endfor %}
+      <li><a href="{{ site.author.cv | relative_url }}">CV (PDF)</a></li>
+    </ul>
+  </div>
+</section>
