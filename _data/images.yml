@@ -63,7 +63,7 @@
 "2020_rezoom_mi.jpg": {orig: [2160, 2160], web: [1600, 1600], thumb: [200, 200]}
 "2020_rezoom_mi_960.jpg": {orig: [960, 960], web: [960, 960], thumb: [200, 200]}
 "2020_rezoom_mi_hover.jpg": {orig: [1536, 2048], web: [1200, 1600], thumb: [200, 267]}
-"2024_dtc.jpg": {orig: [1920, 1330], web: [1600, 1108], thumb: [289, 200]}
+"2026_dtc_approach_framing.png": {orig: [788, 405], web: [788, 405], thumb: [389, 200], web_file: "2026_dtc_approach_framing.png.jpg"}
 "2026_dtc_finals_apollo.jpg": {orig: [1600, 1067], web: [1600, 1067], thumb: [300, 200]}
 "2026_dtc_finals_apollo_960.jpg": {orig: [960, 640], web: [960, 640], thumb: [300, 200]}
 "prof_pic_2024.jpg": {orig: [1042, 1303], web: [1042, 1303], thumb: [200, 250]}
